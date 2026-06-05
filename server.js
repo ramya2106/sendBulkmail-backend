@@ -32,8 +32,14 @@ app.post("/sendmail",async(req,res)=>{
         })
 
         res.json({success: true, count: emaildata.length})
-    } catch(err){
-        res.status(500).json({success:false})
+    } catch (err) {
+        console.error("FULL ERROR:", err);
+        console.error("SENDGRID RESPONSE:", err.response?.body);
+
+        res.status(500).json({
+            success: false,
+            error: err.message
+        });
     }
 })
 
